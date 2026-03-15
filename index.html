@@ -19,101 +19,15 @@ min-height:100vh;
 color:#333;
 }
 
-/* LOGIN PAGE */
-
-.authBox{
-width:320px;
-margin:120px auto;
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0 10px 25px rgba(0,0,0,0.3);
-text-align:center;
-}
-
-.authBox input{
-width:100%;
-padding:10px;
-margin:10px 0;
-border:1px solid #ccc;
-border-radius:5px;
-}
-
-.authBox button{
-width:100%;
-padding:10px;
-background:#4facfe;
-border:none;
-color:white;
-border-radius:5px;
-cursor:pointer;
-}
-
-.authBox a{
-font-size:13px;
-cursor:pointer;
-color:#4facfe;
-}
-
-/* APP */
-
-#app{
-display:none;
-}
-
 /* HEADER */
 
 header{
 text-align:center;
 color:white;
-padding:25px;
-font-size:26px;
+padding:30px;
+font-size:28px;
 font-weight:bold;
-.headerBar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:10px 20px;
-color:white;
-}
-
-.profileArea{
-display:flex;
-align-items:center;
-gap:10px;
-}
-
-.profileIcon{
-width:40px;
-height:40px;
-border-radius:50%;
-background:white;
-color:#4facfe;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-font-size:18px;
-}
-
-.welcomeText{
-font-size:18px;
-font-weight:bold;
-}
-
-.logoutBtn{
-background:#ff4b5c;
-border:none;
-padding:8px 18px;
-border-radius:20px;
-color:white;
-cursor:pointer;
-font-weight:bold;
-}
-
-.logoutBtn:hover{
-background:#e03145;
-}
+letter-spacing:1px;
 }
 
 /* PROGRESS */
@@ -122,16 +36,18 @@ background:#e03145;
 width:85%;
 max-width:900px;
 margin:auto;
-background:rgba(255,255,255,0.2);
-padding:15px;
-border-radius:10px;
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:12px;
 color:white;
 text-align:center;
+backdrop-filter:blur(10px);
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
 }
 
 .progressBar{
 height:20px;
-background:rgba(255,255,255,0.3);
+background:rgba(255,255,255,0.25);
 border-radius:20px;
 overflow:hidden;
 margin-top:10px;
@@ -142,11 +58,6 @@ height:100%;
 width:0%;
 background:linear-gradient(90deg,#00ffea,#00ff73,#d9ff00);
 transition:0.5s;
-
-box-shadow:
-0 0 10px #00ffea,
-0 0 20px #00ff73,
-0 0 30px #d9ff00;
 }
 
 /* NAV */
@@ -155,15 +66,24 @@ nav{
 display:flex;
 justify-content:center;
 gap:20px;
-margin:20px;
+margin:25px;
 }
 
 nav button{
-padding:10px 25px;
+padding:10px 30px;
 border:none;
-border-radius:25px;
+border-radius:30px;
 cursor:pointer;
 font-weight:bold;
+color:white;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+nav button:hover{
+transform:scale(1.05);
+background:#00c6ff;
 }
 
 /* SECTIONS */
@@ -183,17 +103,18 @@ display:block;
 background:white;
 max-width:700px;
 margin:auto;
-padding:30px;
-border-radius:10px;
+padding:35px;
+border-radius:12px;
 text-align:center;
 box-shadow:0 10px 20px rgba(0,0,0,0.2);
+animation:fadeIn 0.6s;
 }
 
 /* GRID */
 
 .activityGrid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 gap:20px;
 width:90%;
 margin:auto;
@@ -204,16 +125,25 @@ margin:auto;
 .card{
 background:white;
 padding:20px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,0.2);
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.2);
+transition:0.3s;
+animation:fadeIn 0.5s;
+}
+
+.card:hover{
+transform:translateY(-5px);
 }
 
 .card h3{
-margin-bottom:5px;
+margin-bottom:6px;
+color:#444;
 }
 
+/* STATUS */
+
 .status{
-margin:5px 0;
+margin:6px 0;
 font-weight:bold;
 }
 
@@ -225,19 +155,37 @@ color:#ff9800;
 color:#28a745;
 }
 
-.confirmBox{
+/* INPUT FILE */
+
+input[type=file]{
 margin-top:8px;
+padding:6px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+/* CONFIRM */
+
+.confirmBox{
+margin-top:10px;
 font-size:14px;
 }
 
+/* CANCEL BUTTON */
+
 .cancelBtn{
-margin-top:10px;
-padding:5px 10px;
+margin-top:12px;
+padding:6px 12px;
 background:#ff4b5c;
 border:none;
 color:white;
-border-radius:5px;
+border-radius:6px;
 cursor:pointer;
+transition:0.3s;
+}
+
+.cancelBtn:hover{
+background:#ff1e35;
 }
 
 /* SUBMIT */
@@ -248,18 +196,36 @@ margin-top:40px;
 }
 
 .submitBtn{
-padding:14px 35px;
+padding:14px 40px;
 font-size:16px;
 border:none;
-border-radius:25px;
+border-radius:30px;
 background:gray;
 color:white;
 cursor:not-allowed;
+transition:0.3s;
 }
 
 .submitBtn.active{
-background:#00c6ff;
+background:linear-gradient(90deg,#00c6ff,#0072ff);
 cursor:pointer;
+}
+
+.submitBtn.active:hover{
+transform:scale(1.05);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 </style>
@@ -267,67 +233,8 @@ cursor:pointer;
 
 <body>
 
-<!-- LOGIN -->
-
-<div id="loginBox" class="authBox">
-
-<h2>Login</h2>
-
-<input id="loginUser" placeholder="Username">
-<input id="loginPass" type="password" placeholder="Password">
-
-<button onclick="login()">Login</button>
-
-<br><br>
-
-<a onclick="showRegister()">Create new account</a>
-
-</div>
-
-
-<!-- REGISTER -->
-
-<div id="registerBox" class="authBox" style="display:none">
-
-<h2>Create Account</h2>
-
-<input id="regUser" placeholder="Username">
-<input id="regPass" type="password" placeholder="Password">
-
-<button onclick="register()">Register</button>
-
-<br><br>
-
-<a onclick="showLogin()">Back to Login</a>
-
-</div>
-
-
-<!-- APP -->
-
-<div id="app">
-
-
 <header>
-<h1>Student Activity Tracker</h1>
-<div class="headerBar">
-
-<div class="profileArea">
-
-<div class="profileIcon" id="profileIcon">U</div>
-
-<div class="welcomeText" id="welcomeText">
-Welcome User
-</div>
-
-</div>
-
-<button class="logoutBtn" onclick="logout()">
-Logout
-</button>
-
-</div>
-
+Student Activity Tracker
 </header>
 
 <div class="progressArea">
@@ -353,7 +260,7 @@ Logout
 
 <p style="margin-top:15px">
 
-Track your study activities, upload assignments, confirm files, 
+Track your study activities, upload assignments, confirm files,  
 and monitor your learning progress easily.
 
 </p>
@@ -361,7 +268,6 @@ and monitor your learning progress easily.
 </div>
 
 </section>
-
 
 <section id="activities" class="section">
 
@@ -379,107 +285,45 @@ Submit All Activities
 
 </section>
 
-</div>
-
 <script>
 
-/* AUTH SYSTEM */
-
-function register(){
-
-let u=document.getElementById("regUser").value;
-let p=document.getElementById("regPass").value;
-
-localStorage.setItem("user",u);
-localStorage.setItem("pass",p);
-
-alert("Account Created");
-
-showLogin();
-}
-function login(){
-
-let u=document.getElementById("loginUser").value;
-let p=document.getElementById("loginPass").value;
-
-if(u===localStorage.getItem("user") &&
-p===localStorage.getItem("pass")){
-
-localStorage.setItem("loggedUser",u);
-
-startApp(u);
-
-}else{
-
-alert("Invalid Login");
-
-}
-
-}
-
-function showRegister(){
-
-loginBox.style.display="none";
-registerBox.style.display="block";
-
-}
-
-function showLogin(){
-
-registerBox.style.display="none";
-loginBox.style.display="block";
-
-}
-
-/* ACTIVITIES JSON */
+/* ACTIVITIES */
 
 let activities=[
 
-{
-name:"Watch Java Lecture",
+{name:"Watch Java Lecture",
 desc:"Complete basic Java programming concepts",
-status:"Pending"
-},
+status:"Pending"},
 
-{
-name:"HTML Assignment",
+{name:"HTML Assignment",
 desc:"Build a basic webpage using HTML",
-status:"Pending"
-},
+status:"Pending"},
 
-{
-name:"CSS Layout Practice",
+{name:"CSS Layout Practice",
 desc:"Practice Flexbox and Grid layouts",
-status:"Pending"
-},
+status:"Pending"},
 
-{
-name:"Java Coding Practice",
+{name:"Java Coding Practice",
 desc:"Solve 5 Java coding problems",
-status:"Pending"
-},
+status:"Pending"},
 
-{
-name:"Database Concepts",
+{name:"Database Concepts",
 desc:"Learn SQL queries and database basics",
-status:"Pending"
-},
+status:"Pending"},
 
-{
-name:"Prepare Internal Test",
+{name:"Prepare Internal Test",
 desc:"Revise all study materials",
-status:"Pending"
-}
+status:"Pending"}
 
 ];
 
 let confirmed=[false,false,false,false,false,false];
 
-/* LOAD ACTIVITIES */
-
 function loadActivities(){
 
 let list=document.getElementById("activityList");
+
+list.innerHTML="";
 
 activities.forEach((a,i)=>{
 
@@ -516,16 +360,9 @@ list.appendChild(div);
 
 }
 
-/* FILE SELECT */
-
 function fileSelected(i){
-
 document.getElementById("check"+i).disabled=false;
-
 }
-
-
-/* CONFIRM */
 
 function confirmFile(i){
 
@@ -548,8 +385,6 @@ updateProgress();
 
 }
 
-/* CANCEL */
-
 function cancelFile(i){
 
 document.getElementById("file"+i).value="";
@@ -568,8 +403,6 @@ s.className="status pending";
 updateProgress();
 
 }
-
-/* PROGRESS */
 
 function updateProgress(){
 
@@ -600,8 +433,6 @@ btn.classList.remove("active");
 
 }
 
-/* NAV */
-
 function showSection(id){
 
 document.querySelectorAll(".section").forEach(sec=>{
@@ -610,40 +441,11 @@ sec.classList.remove("active");
 
 document.getElementById(id).classList.add("active");
 
-}
-
-function logout(){
-
-localStorage.removeItem("loggedUser");
-
-document.getElementById("app").style.display="none";
-
-document.getElementById("loginBox").style.display="block";
-
-}
-function startApp(username){
-
-document.getElementById("loginBox").style.display="none";
-document.getElementById("app").style.display="block";
-
-document.getElementById("welcomeText").innerText="Welcome "+username;
-
-document.getElementById("profileIcon").innerText=username.charAt(0).toUpperCase();
-
+if(id==="activities"){
 loadActivities();
-
-}
-window.onload=function(){
-
-let user=localStorage.getItem("loggedUser");
-
-if(user){
-
-startApp(user);
-
 }
 
-};
+}
 
 </script>
 
